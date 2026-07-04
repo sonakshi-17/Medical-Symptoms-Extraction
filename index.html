@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Extract symptoms and estimate preliminary risk from free-text medical complaints.">
+  <title>Medical Symptom Extraction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="hero">
+      <div class="eyebrow"><span class="pulse"></span> NLP-powered triage demo</div>
+      <h1>Turn patient complaints into <span>clear clinical signals.</span></h1>
+      <p>Enter unstructured medical text to identify symptom mentions, detect negations, and estimate a preliminary risk category.</p>
+    </header>
+
+    <section class="workspace" aria-label="Symptom analyzer">
+      <div class="input-panel">
+        <div class="section-heading">
+          <div><span class="step">01</span><h2>Patient complaint</h2></div>
+          <button id="sampleButton" class="text-button" type="button">Load sample</button>
+        </div>
+        <label class="sr-only" for="medicalInput">Medical input</label>
+        <textarea id="medicalInput" maxlength="3000" placeholder="Describe the patient's symptoms, duration, and relevant negatives…">Patient reports fever, persistent cough, fatigue, and mild shortness of breath for three days. No chest pain.</textarea>
+        <div class="input-meta"><span>Use natural language, including symptoms the patient denies.</span><span id="charCount">112 / 3000</span></div>
+        <div class="actions">
+          <button id="analyzeButton" class="primary-button" type="button">Analyze symptoms <span>→</span></button>
+          <button id="clearButton" class="secondary-button" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="results-panel" id="resultsPanel" aria-live="polite">
+        <div class="section-heading"><div><span class="step">02</span><h2>Assessment</h2></div></div>
+        <div id="emptyState" class="empty-state">
+          <div class="scan-icon"><span></span><span></span><span></span></div>
+          <h3>Ready to analyze</h3>
+          <p>Your structured assessment will appear here.</p>
+        </div>
+        <div id="results" class="results hidden">
+          <div id="riskCard" class="risk-card">
+            <div><span class="label">Preliminary risk</span><strong id="riskValue">High</strong></div>
+            <span id="riskBadge" class="risk-badge">High priority</span>
+          </div>
+          <p id="recommendation" class="recommendation"></p>
+          <div class="result-title"><h3>Extracted symptoms</h3><span id="symptomCount"></span></div>
+          <div id="symptomList" class="symptom-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer><span>Educational demonstration only</span><p>This tool does not provide a diagnosis or replace professional medical care. If symptoms are severe or life-threatening, contact local emergency services.</p></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

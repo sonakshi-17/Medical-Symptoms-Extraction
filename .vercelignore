@@ -1,0 +1,6 @@
+*.py
+*.pyc
+__pycache__/
+.venv/
+requirements.txt
+sample_inputs.txt
